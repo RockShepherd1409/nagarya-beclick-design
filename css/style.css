@@ -204,6 +204,8 @@ section { padding: 64px 0; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin: 28px 0; }
 .trust-row { display: flex; flex-wrap: wrap; gap: 18px; font-size: 15px; color: #EFE6D8; }
 .hero-image {
+  position: relative;
+  overflow: hidden;
   border-radius: var(--radius);
   min-height: 320px;
   background: repeating-linear-gradient(45deg, #7a5a3a, #7a5a3a 18px, #6b4a2f 18px, #6b4a2f 36px);
@@ -245,19 +247,24 @@ section { padding: 64px 0; }
 }
 .card:hover { transform: translateY(-4px); }
 .card-image {
-  height: 190px;
+  position: relative;
+  aspect-ratio: 4 / 3;
   background: repeating-linear-gradient(135deg, #c9a97c, #c9a97c 16px, #b8925f 16px, #b8925f 32px);
   display: flex; align-items: center; justify-content: center;
   color: rgba(46,32,24,0.65); font-size: 14px; text-align: center; padding: 12px;
+  overflow: hidden;
 }
 .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
 .card-body h3 { margin-bottom: 8px; }
 .card-body p { font-size: 15px; color: var(--color-secondary); flex: 1; }
 .card-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 
+/* התמונות ממלאות את המסגרת מקצה לקצה (מעל ה-padding של הטקסט החלופי) */
 .card-image img,
 .hero-image img,
 .project-gallery .card-image img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
