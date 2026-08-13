@@ -284,6 +284,9 @@ section { padding: 64px 0; }
 
 /* Card grid (services, projects) */
 .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+/* גרסת שתי עמודות (למי זה מתאים / מה כלול) — כמחלקה ולא inline,
+   כדי שה-media query של המובייל יוכל לקפל אותה לעמודה אחת */
+.card-grid-2 { grid-template-columns: repeat(2, 1fr); }
 .card {
   background: var(--color-white);
   border-radius: var(--radius);
