@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       // אין שרת מאחורי האתר, ולכן אי אפשר לשלוח וואטסאפ אוטומטית בלי אישור המשתמש
       // (זה דורש WhatsApp Business API עם חשבון עסקי מאומת). במקום זה, בונים הודעה
-      // מנוסחת מראש מתוך שדות הטופס ופותחים את הוואטסאפ של ניסים עם ההודעה מוכנה —
+      // מנוסחת מראש מתוך שדות הטופס ופותחים את הוואטסאפ של פרחן עם ההודעה מוכנה —
       // הלקוח רק צריך ללחוץ "שליחה".
       var getVal = function (name) {
         var field = form.querySelector('[name="' + name + '"]');
@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       var whatsappText = encodeURIComponent(lines.join('\n'));
-      window.location.href = 'https://wa.me/972546655670?text=' + whatsappText;
+      window.location.href = 'https://wa.me/972545631820?text=' + whatsappText;
     });
   });
 
