@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Legal pages carry no search value
+Disallow: /privacy.html
+Disallow: /terms.html
+Disallow: /accessibility.html
+
+Sitemap: https://www.beclickdesign.co.il/sitemap.xml

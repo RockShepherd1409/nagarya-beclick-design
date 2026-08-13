@@ -4,7 +4,8 @@
   --color-dark: #2E2018;
   --color-secondary: #6B4A2F;
   --color-bg-light: #F7F2EA;
-  --color-accent: #C98A3D;
+  --color-accent: #C98A3D;          /* רקעים ומילויים בלבד */
+  --color-accent-ink: #8A5A20;      /* גרסה כהה לטקסט וקישורים — עומדת ב-AA על רקע בהיר */
   --color-whatsapp: #25D366;
   --color-text: #221A14;
   --color-white: #FFFFFF;
@@ -45,12 +46,57 @@ h1 { font-size: 44px; font-weight: 800; }
 h2 { font-size: 32px; font-weight: 700; }
 h3 { font-size: 22px; font-weight: 700; }
 p { margin: 0 0 16px; }
-a { color: var(--color-accent); text-decoration: none; }
+a { color: var(--color-accent-ink); text-decoration: none; }
 a:hover { text-decoration: underline; }
 img { max-width: 100%; display: block; }
 ul { padding-inline-start: 20px; }
 
 .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+/* ===== נגישות: מצב פוקוס גלוי לניווט במקלדת ===== */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+/* מסירים את ה-outline רק למשתמשי עכבר, לא למקלדת */
+:focus:not(:focus-visible) { outline: none; }
+.site-header :focus-visible,
+.site-footer :focus-visible,
+.topbar :focus-visible,
+.hero :focus-visible {
+  outline-color: var(--color-white);
+}
+
+/* דילוג לתוכן — מוצג רק בעת מיקוד במקלדת */
+.skip-to-content {
+  position: absolute;
+  top: -100px;
+  right: 16px;
+  z-index: 999;
+  background: var(--color-accent);
+  color: var(--color-text);
+  padding: 12px 20px;
+  border-radius: 0 0 var(--radius) var(--radius);
+  font-family: 'Heebo', sans-serif;
+  font-weight: 600;
+  transition: top .15s ease;
+}
+.skip-to-content:focus { top: 0; text-decoration: none; }
+
+/* מוסתר מקוראי מסך כשסגור, בלי לשבור את האנימציה */
+.accordion-answer { visibility: hidden; }
+.accordion-item.open .accordion-answer { visibility: visible; }
+
+/* כיבוד העדפת מערכת להפחתת תנועה */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 
 .container {
   max-width: var(--max-width);
@@ -82,10 +128,10 @@ section { padding: 64px 0; }
 .btn:hover { text-decoration: none; transform: translateY(-2px); }
 .btn-primary {
   background: var(--color-accent);
-  color: var(--color-white);
+  color: var(--color-text);
   box-shadow: var(--shadow-soft);
 }
-.btn-primary:hover { background: #b3782f; }
+.btn-primary:hover { background: #d99b4e; }
 .btn-outline {
   background: transparent;
   border-color: var(--color-dark);
@@ -94,9 +140,9 @@ section { padding: 64px 0; }
 .btn-outline:hover { background: var(--color-dark); color: var(--color-white); }
 .btn-whatsapp {
   background: var(--color-whatsapp);
-  color: var(--color-white);
+  color: var(--color-text);
 }
-.btn-whatsapp:hover { background: #1ebe5a; }
+.btn-whatsapp:hover { background: #3ade7a; }
 .btn-block { width: 100%; justify-content: center; }
 .btn-sm { padding: 8px 16px; font-size: 14px; }
 
@@ -139,7 +185,9 @@ section { padding: 64px 0; }
   font-size: 22px;
   color: var(--color-dark);
 }
-.logo span { color: var(--color-accent); }
+.logo span { color: var(--color-accent-ink); }
+/* על רקע כהה נדרשת דווקא הגרסה הבהירה של צבע ההדגשה */
+.site-footer .logo span { color: var(--color-accent); }
 .main-nav { display: flex; }
 .main-nav ul {
   list-style: none;
@@ -153,7 +201,7 @@ section { padding: 64px 0; }
   font-weight: 600;
   font-size: 16px;
 }
-.main-nav a:hover, .main-nav a.active { color: var(--color-accent); }
+.main-nav a:hover, .main-nav a.active { color: var(--color-accent-ink); }
 .header-actions { display: flex; align-items: center; gap: 12px; }
 .hamburger {
   display: none;
@@ -277,7 +325,7 @@ section { padding: 64px 0; }
 .steps { counter-reset: step; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
 .step { background: var(--color-white); border-radius: var(--radius); padding: 24px 18px; box-shadow: var(--shadow-soft); position: relative; }
 .step-num {
-  width: 36px; height: 36px; border-radius: 50%; background: var(--color-accent); color: white;
+  width: 36px; height: 36px; border-radius: 50%; background: var(--color-accent); color: var(--color-text);
   display: flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 14px;
 }
 .step h3 { font-size: 17px; }
@@ -300,7 +348,18 @@ section { padding: 64px 0; }
 /* Testimonials */
 .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .testimonial-card { background: var(--color-white); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-soft); }
-.testimonial-card .stars { color: var(--color-accent); margin-bottom: 10px; }
+.testimonial-card h3 { font-size: 19px; margin-bottom: 10px; }
+.testimonial-card h3::before {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 3px;
+  background: var(--color-accent);
+  border-radius: 2px;
+  margin-bottom: 12px;
+}
+.testimonial-card p { margin: 0; color: var(--color-secondary); font-size: 15.5px; }
+.testimonial-card .stars { color: var(--color-accent-ink); margin-bottom: 10px; }
 .testimonial-card .who { font-weight: 700; margin-top: 12px; color: var(--color-dark); }
 .testimonial-card .where { font-size: 14px; color: var(--color-secondary); }
 
@@ -327,7 +386,7 @@ section { padding: 64px 0; }
   cursor: pointer;
   text-align: right;
 }
-.accordion-toggle-icon { font-size: 22px; color: var(--color-accent); order: -1; margin-left: 12px; }
+.accordion-toggle-icon { font-size: 22px; color: var(--color-accent-ink); order: -1; margin-left: 12px; }
 .accordion-answer {
   max-height: 0;
   overflow: hidden;
@@ -335,7 +394,8 @@ section { padding: 64px 0; }
   padding: 0 22px;
   color: var(--color-secondary);
 }
-.accordion-item.open .accordion-answer { max-height: 400px; padding: 0 22px 20px; }
+/* התקרה רק חוסמת את האנימציה — ערך נדיב מונע חיתוך של תשובות ארוכות בעתיד */
+.accordion-item.open .accordion-answer { max-height: 700px; padding: 0 22px 20px; }
 
 /* Forms */
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -392,6 +452,11 @@ section { padding: 64px 0; }
 .closing-cta h2 { color: var(--color-white); }
 .closing-cta p { color: #f0e6d6; }
 .closing-cta .contact-form-card { color: var(--color-text); }
+/* הכרטיס לבן — הטקסט שבתוכו לא יורש את הצבע הבהיר של הסקשן */
+.closing-cta .contact-form-card p,
+.closing-cta .contact-form-card label { color: var(--color-secondary); }
+.closing-cta .contact-form-card h2,
+.closing-cta .contact-form-card h3 { color: var(--color-dark); }
 
 /* Footer */
 .site-footer { background: var(--color-dark); color: #d9cbb5; padding: 56px 0 20px; }
@@ -408,6 +473,9 @@ section { padding: 64px 0; }
 }
 .footer-bottom { border-top: 1px solid rgba(255,255,255,0.15); padding-top: 20px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
 .footer-bottom .legal-links { display: flex; gap: 16px; }
+/* רקע כהה — הקישורים חייבים את הגרסה הבהירה */
+.footer-bottom a { color: #d9cbb5; }
+.footer-bottom a:hover { color: var(--color-accent); }
 
 /* Floating WhatsApp button */
 .float-whatsapp {
@@ -416,7 +484,7 @@ section { padding: 64px 0; }
   left: 24px;
   z-index: 150;
   background: var(--color-whatsapp);
-  color: white;
+  color: var(--color-text);
   width: 60px;
   height: 60px;
   border-radius: 50%;
@@ -443,8 +511,8 @@ section { padding: 64px 0; }
   flex: 1; text-align: center; padding: 12px 6px; border-radius: 8px; font-weight: 700; font-size: 14px;
 }
 .mbb-call { background: var(--color-dark); color: white; }
-.mbb-whatsapp { background: var(--color-whatsapp); color: white; }
-.mbb-quote { background: var(--color-accent); color: white; }
+.mbb-whatsapp { background: var(--color-whatsapp); color: var(--color-text); }
+.mbb-quote { background: var(--color-accent); color: var(--color-text); }
 
 /* Lead popup modal */
 .lead-popup-overlay {
